@@ -1,0 +1,73 @@
+<app-header></app-header>
+
+<main>
+  <section class="hero" aria-label="Promoções">
+    <div class="hero-text center">
+      <h1>Promoções</h1>
+      <p class="subtitle">Aproveite descontos exclusivos em peças selecionadas.</p>
+    </div>
+  </section>
+
+  <section class="secao-produtos" aria-labelledby="titulo-produtos">
+    <div class="container-tabela-produtos">
+
+
+      <div class="barra-ferramentas-produtos">
+        <div class="busca">
+          <input
+            type="search"
+            placeholder="Buscar produtos, ex: vestido"
+            [(ngModel)]="termoBusca" />
+        </div>
+
+        <div class="ordenacao">
+          <label for="ordenar">Ordenar:</label>
+          <select id="ordenar" [(ngModel)]="ordenarPor">
+            <option value="padrao">Mais relevantes</option>
+            <option value="preco-crescente">Menor preço</option>
+            <option value="preco-decrescente">Maior preço</option>
+            <option value="desconto">Maior desconto</option>
+          </select>
+        </div>
+
+        <div class="contador-resultados">
+          Mostrando {{ produtosFiltrados.length }} de {{ produtosEmPromocao.length }}
+        </div>
+      </div>
+
+      <div class="chips-categorias">
+        <button class="chip" (click)="filtrarPor(null)" [class.active]="!categoriaSelecionada">Todas</button>
+        <button class="chip" (click)="filtrarPor('Vestidos')" [class.active]="categoriaSelecionada === 'Vestidos'">Vestidos</button>
+        <button class="chip" (click)="filtrarPor('Calças')" [class.active]="categoriaSelecionada === 'Calças'">Calças</button>
+        <button class="chip" (click)="filtrarPor('Blusas')" [class.active]="categoriaSelecionada === 'Blusas'">Blusas</button>
+        <button class="chip" (click)="filtrarPor('Inverno')" [class.active]="categoriaSelecionada === 'Inverno'">Inverno</button>
+        <button class="chip" (click)="filtrar50off()" [class.active]="filtro50offSelecionado">50% OFF</button>
+      </div>
+
+
+      <div class="filtros-e-produtos">
+        <aside class="filtros-laterais">
+          <h3>Filtrar por Categoria</h3>
+          <ul>
+            <li><button (click)="filtrarPor(null)" [class.active]="!categoriaSelecionada">Todas ({{ produtosEmPromocao.length }})</button></li>
+            <li><button (click)="filtrarPor('Vestidos')" [class.active]="categoriaSelecionada === 'Vestidos'">Vestidos ({{ quantidadeVestidosEmPromocao }})</button></li>
+            <li><button (click)="filtrarPor('Calças')" [class.active]="categoriaSelecionada === 'Calças'">Calças</button></li>
+            <li><button (click)="filtrarPor('Blusas')" [class.active]="categoriaSelecionada === 'Blusas'">Blusas</button></li>
+            <li><button (click)="filtrarPor('Inverno')" [class.active]="categoriaSelecionada === 'Inverno'">Inverno</button></li>
+            <li><button (click)="filtrar50off()" [class.active]="filtro50offSelecionado">50% OFF</button></li>
+          </ul>
+        </aside>
+
+
+        <div class="grade-lista-produtos">
+          <app-card-produto
+            *ngFor="let produto of produtosFiltrados"
+            [product]="produto">
+          </app-card-produto>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>
